@@ -24,9 +24,11 @@ jobs:
           sha256sum -c SITE_SHA256.txt
           mkdir _site
           tar -xzf site.tar.gz -C _site
+          sha256sum -c UPDATE_SHA256.txt
+          tar -xzf performance-update.tar.gz -C _site
           test -f _site/index.html
-          printf '%s\n' '@media(max-width:650px){#landscape[data-design-section-key]{padding-left:22px!important;padding-right:22px!important;}}' >> _site/review-updates.css
-          sed -i 's/review-updates.css?v=copy-2/review-updates.css?v=mobile-20261214/g' _site/index.html
+          test -f _site/responsive-media.js
+          find _site/assets -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) -delete
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
