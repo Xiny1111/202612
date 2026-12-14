@@ -26,6 +26,8 @@ jobs:
           tar -xzf site.tar.gz -C _site
           sha256sum -c UPDATE_SHA256.txt
           tar -xzf performance-update.tar.gz -C _site
+          cp review-performance.js _site/review.js
+          sed -i 's/review.js?v=perf-mobile-20261214/review.js?v=perf-mobile-20261214-2/g' _site/index.html
           test -f _site/index.html
           test -f _site/responsive-media.js
           find _site/assets -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) -delete
