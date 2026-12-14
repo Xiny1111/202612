@@ -25,6 +25,7 @@ jobs:
           mkdir _site
           tar -xzf site.tar.gz -C _site
           test -f _site/index.html
+          printf '%s\n' '@media(max-width:650px){#landscape[data-design-section-key]{padding-left:22px!important;padding-right:22px!important;}}' >> _site/review-updates.css
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
